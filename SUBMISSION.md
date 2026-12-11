@@ -8,12 +8,21 @@ SQLite board tracks acceptance, pending reminders and completion.
 
 ## Review materials
 
-- Public source and setup: `PUBLIC_REPOSITORY_URL` (replace after publishing)
+- Public source and setup: https://github.com/freshcanibowl/CareRelay
+- Hackathon PR: https://github.com/cortensor/community-projects/pull/164
 - Working example: default Wednesday request in `README.md`
-- Demo: `demo/care-relay-demo.mp4`
+- Demo: `demo/care-relay-demo.mp4` (95 seconds)
 - SDK and model evidence: `BUILDING_BLOCKS_TESTED.md` and `demo/transcript.txt`
 - Product feedback: `WHAT_WE_LEARNED.md`
 
-Portal and Gemma4 access were outside this run. The local OpenAI-compatible
-server runs the reference model on CPU, so the demo can be repeated without a
-hosted-model credential.
+Highlights for reviewers:
+
+- Finding 3 documents undocumented executed-tool metadata in the 0.1.26 SDK
+  (`tool_execution_count`, `tool_verified`, `tool_results`), with reproduction
+  steps, and CareRelay uses it in production code (`evaluate_result`) pinned
+  by `test_metadata_gate.py`.
+- Eight offline unit tests plus CI on Python 3.11/3.12 keep the app
+  reproducible without a model server.
+- Portal and Gemma4 access were outside this run. The local OpenAI-compatible
+  server runs the reference model on CPU, so the demo can be repeated without
+  a hosted-model credential.
